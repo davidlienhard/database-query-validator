@@ -83,7 +83,7 @@ class Filter extends \RecursiveFilterIterator implements FilterInterface
      * @author          David Lienhard <github@lienhard.win>
      * @copyright       David Lienhard
      */
-    public function getChildren() : self
+    public function getChildren() : static
     {
         $inner = $this->getInnerIterator();
 
@@ -93,7 +93,7 @@ class Filter extends \RecursiveFilterIterator implements FilterInterface
             );
         }
 
-        return new self(
+        return new static(
             $inner->getChildren(),
             $this->absoluteFolder,
             $this->exclusions
